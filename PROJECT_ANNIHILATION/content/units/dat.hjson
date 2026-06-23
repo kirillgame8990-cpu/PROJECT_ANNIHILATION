@@ -1,0 +1,127 @@
+type: tank
+name: "[red]D.A.T - (Т.У.П.)"
+displayName: "[red]D.A.T - (Т.У.П.)"
+description: "The Destructive Application Tank (D.A.T) - Танк Уничтожительного Применения (Т.У.П.) Тяжелый осадный танк. Оснащен ракетной установкой для запуска тактической ракеты и скорострельными защитными миниганами."
+hitSize: 28
+health: 9000
+armor: 20
+crushDamage: 3
+rotateSpeed: 1.5
+
+// Настройки движения танка
+treadPullOffset: 4
+singleTarget: false
+omniMovement: false
+faceTarget: false
+
+// Те самые идеальные гусеницы из мода
+treadRects: [
+  {
+    x: 27
+    y: -67
+    width: 26
+    height: 134
+  }
+]
+
+weapons: [
+  // --- 1. СПАРЕННЫЕ МИНИГАНЫ ---
+  // Используем текстуру боковых пушек из мода
+  {
+    name: dat-minigun
+    x: 11
+    y: 8
+    reload: 5 // Очень быстрая стрельба
+    shootSound: shoot
+    inaccuracy: 6
+    mirror: true // Автоматически создает такую же пушку слева
+    rotate: true
+    rotateSpeed: 2
+    shootY: 5.5
+    recoil: 2
+    
+    bullet: {
+      type: BasicBulletType
+      damage: 333
+      speed: 7
+      lifetime: 35
+      width: 8
+      height: 11
+      frontColor: "8f1c00"
+      backColor: "8f331d"
+    }
+  }
+
+  // --- ВТОРАЯ ПАРА МИНИГАНОВ (ЗАДНИЕ) ---
+  {
+    name: dat-minigun
+    x: 11 // Чуть шире, чтобы стволы не сливались[cite: 1]
+    y: -9 // Смещение назад[cite: 1]
+    reload: 6 //[cite: 1]
+    shootSound: shoot
+    inaccuracy: 5
+    mirror: true // Дает еще 2 пушки (всего стало 4!)[cite: 1]
+    alternate: true // Включаем в общий цикл поочередного огня[cite: 1]
+    rotate: true //[cite: 1]
+    rotateSpeed: 2 //[cite: 1]
+    shootY: 5.5 //[cite: 1]
+    recoil: 2 //[cite: 1]
+    
+    bullet: {
+      type: BasicBulletType
+      damage: 333
+      speed: 7
+      lifetime: 35
+      width: 8
+      height: 11
+      frontColor: ff5757
+      backColor: c40e0e
+    }
+  }
+
+  // --- 2. ГЛАВНОЕ ОРУЖИЕ (РАКЕТНАЯ УСТАНОВКА) ---
+  // Используем текстуру главной башни
+  {
+    name: dat-missile-launcher
+    x: 0
+    y: 0
+    reload: 600 // Перезарядка 4 секунды
+    shootY: 18
+    shake: 5
+    recoil: 4
+    rotate: true
+    rotateSpeed: 1.1
+    mirror: false // Башня одна, по центру
+    shootSound: shootMissileLarge
+    shadow: 28
+    
+    bullet: {
+      type: BasicBulletType
+      damage: 0
+      speed: 0
+      lifetime: 1
+      
+      // ВЫЗОВ ЮНИТА-РАКЕТЫ
+      spawnUnit: dat-missile 
+      
+      // Красивые эффекты дыма и огня при запуске
+      shootEffect: shootTitan
+      smokeEffect: shootSmokeTitan
+    }
+  }
+]
+
+research: {
+  // Узел в древе технологий, от которого пойдет ветка к твоему самолету.
+  // Например, "quad" (если он открывается после Квада) или "mega".
+  parent: "cme" 
+  
+  // Здесь ты САМ назначаешь любую адекватную цену исследования:
+  requirements: [
+  silicon/2500
+      titanium/3500
+      lead/6000
+      blast-compound/1000
+      thorium/2500
+  ]
+}

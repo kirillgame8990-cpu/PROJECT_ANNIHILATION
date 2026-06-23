@@ -1,0 +1,81 @@
+type: UnitFactory
+name: "[red]Constructor Military Equipment (C.M.E.) - Конструктор военной техники (К.В.Т)"
+description: "A specialized factory for assembling and programming advanced combat units of the project. Requires a lot of energyand and high-quality materials. - Специализированный завод для сборки и программирования передовых боевых единиц проекта. Требует много энергии и качественных материалов."
+
+// Основные параметры блока
+size: 7 // Размер фабрики 3х3 клетки
+health: 3500
+category: units 
+
+itemCapacity: 10000
+
+// Потребление энергии
+consumes: {
+  power: 7.5
+}
+
+// Список юнитов, которые можно здесь производить
+plans: [
+  {
+    unit: laf 
+    time: 3000 // Время сборки в тиках (60 тиков = 1 секунда, то есть собирается 30 секунд)
+    requirements: [
+      silicon/500
+      titanium/250
+      lead/750
+    ]
+  },
+  {
+    unit: avbp
+    time: 3500 // Время сборки в тиках (60 тиков = 1 секунда, то есть собирается 30 секунд)
+    requirements: [
+      silicon/100
+      titanium/250
+      phase-fabric/500
+      blast-compound/100
+    ]
+  },
+  {
+    unit: dat
+    time: 4000 // Время сборки в тиках (60 тиков = 1 секунда, то есть собирается 30 секунд)
+    requirements: [
+      silicon/250
+      titanium/350
+      lead/600
+      blast-compound/100
+      thorium/250
+    ]
+  },
+  {
+    unit: fpv
+    time: 500 // Время сборки в тиках (60 тиков = 1 секунда, то есть собирается 30 секунд)
+    requirements: [
+      silicon/25
+      titanium/10
+      lead/10
+      blast-compound/5
+    ]
+  }
+]
+
+// Требования для постройки самой фабрики
+requirements: [
+  copper/1000
+  lead/750
+  silicon/750
+  titanium/350
+]
+
+research: {
+  // Узел в древе технологий, от которого пойдет ветка к твоему самолету.
+  // Например, "quad" (если он открывается после Квада) или "mega".
+  parent: "air-factory" 
+  
+  // Здесь ты САМ назначаешь любую адекватную цену исследования:
+  requirements: [
+    copper/10000
+  lead/7500
+  silicon/7500
+  titanium/3500
+  ]
+}

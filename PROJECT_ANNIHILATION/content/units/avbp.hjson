@@ -1,0 +1,105 @@
+type: flying
+name: "[red]A.V.B.P (С.Б.Б.В.)"
+displayName: "[red]Armored Version of the Bomber Plane (A.V.B.P) - Самолет Бомбометатель Бронированой Версии (С.Б.Б.В.)"
+description: "Project's heavy assault bomber. Completely stripped of engineering modules to accommodate a rapid-fire crimson bomb dropper and a reinforced force field. - Тяжелый штурмовой бомбардировщик Проекта. Полностью лишен инженерных модулей ради установки скорострельного багрового бомбосбрасывателя и усиленного силового поля."
+
+flying: true
+health: 100
+armor: 10
+speed: 1     // Сделали чуть быстрее, так как он больше не перегружен краном
+accel: 0.06
+drag: 0.04
+hitSize: 32
+
+engineSize: 6.5
+engineOffset: 18
+engineColor: ff2222
+
+abilities: [
+  {
+    type: ForceFieldAbility
+    radius: 150
+    regen: 11.67
+    max: 4900
+    cooldown: 6000
+  }
+]
+
+weapons: [
+  {
+    name: "nba-nuclear-dropper"
+    x: 0
+    y: 0
+    reload: 60
+    shootCone: 180
+    mirror: false
+    
+    // 1. ЗВУК ВЫСТРЕЛА (СБРОСА)
+    // Находится ВНЕ блока bullet. 
+    // "artillery" — это мощный хлопок при выстреле тяжелых орудий.
+    shootSound: shootQuad
+    
+    bullet: {
+      type: BasicBulletType
+      sprite: "large-bomb" 
+      width: 24
+      height: 24
+      speed: 0.7
+      lifetime: 100
+      
+      damage: 100
+      splashDamage: 900
+      splashDamageRadius: 150
+      
+      frontColor: ff5555
+      backColor: aa2222
+      shrinkY: 0
+      
+      // 2. ЗВУК ВЗРЫВА (ДЕТОНАЦИИ БОМБЫ)
+      // Находится ВНУТРИ блока bullet.
+      // "explosion" — базовый, самый безотказный звук взрыва в игре.
+      hitSound: explosionQuad
+      despawnSound: explosionQuad
+      
+      // Выкручиваем громкость взрыва, чтобы точно услышать
+      hitSoundVolume: 2.0
+      despawnSoundVolume: 2.0
+      
+      hitEffect: {
+        type: WaveEffect
+        lifetime: 40
+        sizeFrom: 0
+        sizeTo: 200
+        strokeFrom: 8
+        strokeTo: 0
+        colorFrom: ff2222
+        colorTo: ff8888
+      }
+      despawnEffect: {
+        type: WaveEffect
+        lifetime: 40
+        sizeFrom: 0
+        sizeTo: 200
+        strokeFrom: 8
+        strokeTo: 0
+        colorFrom: ff2222
+        colorTo: ff8888
+      }
+    }
+  }
+]
+
+research: {
+  // Узел в древе технологий, от которого пойдет ветка к твоему самолету.
+  // Например, "quad" (если он открывается после Квада) или "mega".
+  parent: "fpv" 
+  
+  // Здесь ты САМ назначаешь любую адекватную цену исследования:
+  requirements: [
+    silicon/1000
+      titanium/2500
+      phase-fabric/5000
+      blast-compound/1000
+  ]
+}
+  

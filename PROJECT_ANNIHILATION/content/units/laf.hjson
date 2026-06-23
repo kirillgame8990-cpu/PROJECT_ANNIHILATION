@@ -1,0 +1,64 @@
+type: flying
+name: "[red]L.A.F. (СИЛО)"
+displayName: "[red]L.A.F. (СИЛО)"
+description: "Laser Aircraft Fighter - (Самолет Истребитель Лазерного Оборудования). A high-speed fighter equipped with a powerful laser system for surgically destroying key enemy defense nodes. - Высокоскоростной истребитель, оснащенный мощным лазерным комплексом для хирургического уничтожения ключевых узлов обороны противника."
+
+// Основные характеристики
+speed: 8
+accel: 0.08
+drag: 0.04
+flying: true
+health: 750
+armor: 3
+hitSize: 14
+engineSize: 4
+engineOffset: 9
+
+// Логика поведения ИИ
+circleTarget: true
+faceTarget: true
+
+// Вооружение
+weapons: [
+  {
+    name: "laser-laser"
+    y: 0
+    x: 4
+    shootY: 2
+    reload: 45
+    mirror: true // Оружие будет с двух сторон самолета
+    cooldownTime: 30
+    
+    shootSound: shootBeamPlasmaSmall
+    
+    bullet: {
+      type: LaserBulletType
+      damage: 500 // Большой урон для быстрого сноса турелей
+      sideWidth: 2
+      sideLength: 35
+      length: 350 // Хорошая дальность, чтобы не подлетать вплотную
+      width: 12
+      
+      // Насыщенный лазерный цвет
+      colors: [ec5858, ff8484, ffffff]
+      
+      // Множитель урона по постройкам, чтобы базы трещали по швам
+      buildingDamageMultiplier: 3
+      
+      hitEffect: hitLancer
+     
+    }
+  }
+]
+research: {
+  // Узел в древе технологий, от которого пойдет ветка к твоему самолету.
+  // Например, "quad" (если он открывается после Квада) или "mega".
+  parent: "fpv" 
+  
+  // Здесь ты САМ назначаешь любую адекватную цену исследования:
+  requirements: [
+   silicon/5000
+      titanium/2500
+      lead/7500
+  ]
+}
